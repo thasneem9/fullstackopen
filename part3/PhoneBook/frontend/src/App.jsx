@@ -1,0 +1,106 @@
+import axios from 'axios'
+import { useEffect,useState} from 'react'
+import './app.css'
+
+function App() {
+  const baseUrl='http://localhost:3001/'
+  const [contacts,setContacts]=useState([])
+  const [name,setName]=useState('')
+  const [number,setNumber]=useState('');
+  const [showDetails,setShowDetails]=useState(-1)
+
+
+useEffect(()=>{
+  const promise=axios.get(baseUrl)
+promise.then((response)=>{
+  console.log("resp:",response.data);
+  setContacts(response.data)
+
+
+})
+
+
+
+},[])
+console.log("contactsLen:",contacts)
+console.log("numb:",number)
+
+const handleViewContact=(id)=>{
+  
+  console.log("REGISTERED UR CLICK")
+  const promise=axios.get(baseUrl+`persons/${id}`)
+  promise.then(response=>{
+    console.log(response.data)
+    setShowDetails(id)
+  }).catch(error=>{
+    console.log("error:",error)
+  })
+
+
+}
+const handleDelete=(id)=>{
+  const promise=axios.delete(baseUrl+`${id}`)
+  promise.then(response=>{
+    console.log(response.data)
+    setContacts(response.data)
+
+  }).catch(error=>{
+    console.log("error:",error)
+  })
+
+
+}
+
+const handleAdd=()=>{
+  const newPerson={
+    "id":contacts.length+1,
+    "name":name,
+    "number":number
+  }
+  const promise=axios.post(baseUrl+'persons',newPerson)
+  promise.then(response=>{
+    console.log(response.data)
+  }).catch(error=>{
+    console.log("error adding contact:",error)
+  })
+
+}
+
+  return (
+  <>
+  <h1>Contacts:</h1>
+ 
+
+
+  {contacts.map(c=>(
+    
+     <div key={c.id}  className='contact'>
+      <h2>{c.id}</h2>
+    <p onClick={()=>handleViewContact(c.id)}>contact: {c.name}</p>
+    
+    {showDetails==c.id && <>
+    <p>number: {c.number}</p>
+    <button onClick={()=>handleDelete(c.id)}>delete</button>
+    </>}
+    </div>
+
+  ))
+  }
+
+
+
+  <h3>Add New Contact:  </h3>
+  <label>name:</label>
+  <input type='text' value={name} onChange={(e)=>setName(e.target.value)}></input>
+  <label>number:</label>
+  <input type='number' value={number} onChange={(e)=>setNumber(e.target.value)}></input>
+  <button onClick={handleAdd}>Add</button>
+
+
+
+
+  </>
+  )
+}
+
+export default App

@@ -1,8 +1,11 @@
 import express from 'express'
 import persons from './persons.js'
 import morgan from 'morgan'
+import cors from 'cors'
+
 const app=express()
 app.use(express.json())
+app.use(cors())
 
 
 morgan.token('type',(req, res)=>{
@@ -51,8 +54,7 @@ app.delete('/:id',(request,response)=>{
 
 app.post('/persons',(request,response)=>{
       const newPerson=request.body
-      const newId=Math.random()*10
-      newPerson.id=newId
+     
       const personExists=persons.find(p=>p.name==newPerson.name||p.number==newPerson.number)
       if(!newPerson.number || !newPerson.number){
             response.status(400).json({'error':'name numb cant be empty'})

@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const baseURL='http://localhost:3001/contacts' //shud be name of the json
+const baseURL='http://localhost:3001/api/contacts' //shud be name of the json
 
 const getAll=()=>{
     const promise=axios.get(baseURL)
