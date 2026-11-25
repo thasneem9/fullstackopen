@@ -2,11 +2,15 @@ import express from 'express'
 import persons from './persons.js'
 import morgan from 'morgan'
 import cors from 'cors'
+import dotenv from 'dotenv'
 
+dotenv.config();
 const app=express()
 app.use(express.json())
 app.use(cors())
+app.use(express.static('dist'))
 
+const PORT=process.env.PORT 
 
 morgan.token('type',(req, res)=>{
       if(req.method==="POST"){
@@ -20,17 +24,17 @@ app.use(morgan(':method :url :status :response-time[digits] :type'))
 
 
 
-app.get('/',(request,response)=>{
+app.get('/api/persons/',(request,response)=>{
 response.send(persons)
 })
 
 
-app.get('/info',(request,response)=>{
+app.get('/api/persons/info',(request,response)=>{
       response.send(`<h1>Phone Book has ${persons.length} Entries</h1>`)
 
 })
 
-app.get('/persons/:id',(request,response)=>{
+app.get('/api/persons/:id',(request,response)=>{
       const id=request.params.id
       console.log("id:",id)
       const p=persons.filter(p=>p.id==id)
@@ -42,7 +46,7 @@ app.get('/persons/:id',(request,response)=>{
 
 })
 
-app.delete('/:id',(request,response)=>{
+app.delete('/api/persons/:id',(request,response)=>{
       const id=request.params.id
       console.log("id:",id)
       //reset persons
@@ -52,7 +56,7 @@ app.delete('/:id',(request,response)=>{
       response.send(updatedNotes)
 })
 
-app.post('/persons',(request,response)=>{
+app.post('/api/persons/',(request,response)=>{
       const newPerson=request.body
      
       const personExists=persons.find(p=>p.name==newPerson.name||p.number==newPerson.number)
@@ -73,7 +77,7 @@ app.post('/persons',(request,response)=>{
 })
 
 
-app.listen(3001,()=>{
+app.listen(PORT,()=>{
       console.log("app listening on port 3001")
 })
 
