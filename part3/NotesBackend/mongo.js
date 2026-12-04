@@ -1,10 +1,16 @@
 import mongoose from 'mongoose'
 import 'dotenv/config'
 
-const mongo_uri=process.env.MONGO_URI
-console.log("MY URIII",mongo_uri)
+//const mongo_uri=process.env.MONGO_URI
 
+const password=process.argv[2]
+if(!password){
+    console.log("enter pass!")
+}
+const mongo_uri=`mongodb+srv://testing:${password}@cluster0.dyqrfsi.mongodb.net/`
 mongoose.connect(mongo_uri, {'family':4})
+
+
 
 
 const myschema=new mongoose.Schema({
