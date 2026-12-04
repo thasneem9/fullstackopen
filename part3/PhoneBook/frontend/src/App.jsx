@@ -3,7 +3,8 @@ import { useEffect,useState} from 'react'
 import './app.css'
 
 function App() {
-  const baseUrl='http://localhost:3001/api/persons'
+  const baseUrl='/api/persons'
+ // const baseUrl='http://localhost:3001/api/persons'
   const [contacts,setContacts]=useState([])
   const [name,setName]=useState('')
   const [number,setNumber]=useState('');

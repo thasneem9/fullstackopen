@@ -6,9 +6,10 @@ import dotenv from 'dotenv'
 
 dotenv.config();
 const app=express()
-app.use(express.json())
-app.use(cors())
+
 app.use(express.static('dist'))
+//app.use(cors())
+app.use(express.json())
 
 const PORT=process.env.PORT 
 
@@ -24,7 +25,7 @@ app.use(morgan(':method :url :status :response-time[digits] :type'))
 
 
 
-app.get('/api/persons/',(request,response)=>{
+app.get('/api/persons',(request,response)=>{
       console.log("sending...",persons)
 response.send(persons)
 })
@@ -57,7 +58,7 @@ app.delete('/api/persons/:id',(request,response)=>{
       response.send(updatedNotes)
 })
 
-app.post('/api/persons/',(request,response)=>{
+app.post('/api/persons',(request,response)=>{
       const newPerson=request.body
      
       const personExists=persons.find(p=>p.name==newPerson.name||p.number==newPerson.number)
