@@ -25,6 +25,7 @@ app.use(morgan(':method :url :status :response-time[digits] :type'))
 
 
 app.get('/api/persons/',(request,response)=>{
+      console.log("sending...",persons)
 response.send(persons)
 })
 

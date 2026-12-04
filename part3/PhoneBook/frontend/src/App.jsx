@@ -3,7 +3,7 @@ import { useEffect,useState} from 'react'
 import './app.css'
 
 function App() {
-  const baseUrl='/api/persons'
+  const baseUrl='http://localhost:3001/api/persons'
   const [contacts,setContacts]=useState([])
   const [name,setName]=useState('')
   const [number,setNumber]=useState('');
@@ -28,7 +28,7 @@ console.log("numb:",number)
 const handleViewContact=(id)=>{
   
   console.log("REGISTERED UR CLICK")
-  const promise=axios.get(baseUrl+`${id}`)
+  const promise=axios.get(baseUrl+`/${id}`)
   promise.then(response=>{
     console.log(response.data)
     setShowDetails(id)
@@ -60,6 +60,7 @@ const handleAdd=()=>{
   const promise=axios.post(baseUrl,newPerson)
   promise.then(response=>{
     console.log(response.data)
+    setContacts(response.data)
   }).catch(error=>{
     console.log("error adding contact:",error)
   })
