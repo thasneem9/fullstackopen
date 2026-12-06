@@ -1,8 +1,9 @@
 POST http://localhost:3001/api/notes
 Content-Type: application/json
 
-    {
-    "content":"BBB",
-    "age":30
-    }
+  {
+     "title":"ttesting two",
+    "content":"im gonna do better this semester",
+    "imp":true
+  }
     
