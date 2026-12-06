@@ -1,7 +1,7 @@
 
 import express from 'express'
 import dotenv from 'dotenv'
-
+import mongoose from 'mongoose'
 
 const app=express()
 
@@ -9,41 +9,40 @@ app.use(express.json())
 dotenv.config()
 
 const port=process.env.PORT
-console.log("port-------",port)
+const mongo_uri=process.env.MONGO_URI
+//------------------------------------------------------
+const noteSchema=mongoose.Schema({ //id no need, gona format _id during stringify
+  
+    "title":String,
+    "content":String,
+    "imp":Boolean
+})
+    noteSchema.set('toJSON',{ //to add ids formated as gloally unique strings
+        transform:(document, returnedObject)=>{
+           returnedObject.id=returnedObject._id.toString();
+           delete returnedObject._id;
+           delete returnedObject._v;
 
-const notes=[
-    {
-        'id':0,
-        'title':'How does Keyboards work?',
-        'content':'As soona as you press a key, it closes a circuit, the current which reaches the "keybaord matrix"...click to read more...',
-        'imp':true
+        }
+    })
 
-    },
-    {   'id':1,
-        'title':'How did the first ever Cell come about to be?',
-        'content':'AUthor Nick Lane in his book,"The VItal Question", addresses the questions...click to read more haha',
-        'imp':false
+const Note=mongoose.model('Note',noteSchema);
+//------------------------------------------start comn--
+const notes=[] //to avoid errors in un-refractored prev code
+mongoose.connect(mongo_uri,{'family':4})
 
-    },
-    {   'id':2,
-        'title':'WHY did i select the HELINSKI COURSE?',
-        'content':'Because its so beautifully fulll with exercies!',
-        'imp':true
 
-    },
-     {   'id':3,
-        'title':'im running out of titles',
-        'content':'but il never run out of contentttttt!',
-        'imp':false
-
-    }
-]
 app.get('/',(request,response)=>{
-    response.send('<p>main page</p>')
+     response.send('<p>main page</p>')
+  
 })
 
-app.get('/api/notes',(request,response)=>{
-    response.send(notes)
+app.get('/api/notes',(request,response)=>{ //response.send(notes)
+
+    Note.find({}).then(res=>{
+        console.log("result:",res)
+        response.json(res)
+    })
 })
 app.get('/api/notes/:idx',(request,response)=>{
    const id=request.params.idx

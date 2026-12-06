@@ -3,9 +3,8 @@ import mongoose from 'mongoose'
 const password=process.argv[2]
 
 
-const id_input=process.argv[3]
-const name_input=process.argv[4]
-const number_input=process.argv[5]
+const name_input=process.argv[3]
+const number_input=process.argv[4]
 
 
 const mongo_uri=`mongodb+srv://testing:${password}@cluster0.dyqrfsi.mongodb.net/`
@@ -14,6 +13,7 @@ const noteSchema=mongoose.Schema({
     "name":String,
     "number":Number
 })
+
 const Note=new mongoose.model('Note',noteSchema)
 //-----------------------------finaly connects:-----------------------
     mongoose.connect(mongo_uri,{'family':4})

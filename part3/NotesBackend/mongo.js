@@ -14,16 +14,24 @@ mongoose.connect(mongo_uri, {'family':4})
 
 
 const myschema=new mongoose.Schema({
-    "id":Number,
     "title":String,
     "Content":String,
     "imp":Boolean
 })
+//format ids
+myschema.set('toJSON',{
+    transform:(document,returnedObject)=>{
+        returnedObject.id=returnedObject._id
+        delete returnedObject._id
+        delete returnedObject._v
+
+    }
+})
 const Note=new mongoose.model("Note",myschema)
 
 const note=new Note({
-    "id":4,
-     "title":"lets see mongoose working",
+
+     "title":"lets see mongoose IDS are working",
     "Content":"abcdefg",
     "imp":false
 
