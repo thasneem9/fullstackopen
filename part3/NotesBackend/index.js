@@ -21,7 +21,7 @@ const noteSchema=mongoose.Schema({ //id no need, gona format _id during stringif
         transform:(document, returnedObject)=>{
            returnedObject.id=returnedObject._id.toString();
            delete returnedObject._id;
-           delete returnedObject._v;
+           delete returnedObject.__v;
 
         }
     })
