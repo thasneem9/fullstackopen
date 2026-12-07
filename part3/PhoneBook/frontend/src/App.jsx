@@ -3,8 +3,8 @@ import { useEffect,useState} from 'react'
 import './app.css'
 
 function App() {
-  const baseUrl='/api/persons'
- // const baseUrl='http://localhost:3001/api/persons'
+  //const baseUrl='/api/persons'
+  const baseUrl='http://localhost:3001/api/persons'
   const [contacts,setContacts]=useState([])
   const [name,setName]=useState('')
   const [number,setNumber]=useState('');
@@ -14,17 +14,16 @@ function App() {
 useEffect(()=>{
   const promise=axios.get(baseUrl)
 promise.then((response)=>{
-  console.log("resp:",response.data);
+  console.log("  contacts:",response.data);
   setContacts(response.data)
 
 
 })
 
+},[])//for initial render sstcontacts to display them
 
+console.log("-- contacts:",contacts)
 
-},[])
-console.log("contactsLen:",contacts)
-console.log("numb:",number)
 
 const handleViewContact=(id)=>{
   
@@ -42,8 +41,8 @@ const handleViewContact=(id)=>{
 const handleDelete=(id)=>{
   const promise=axios.delete(baseUrl+`/${id}`)
   promise.then(response=>{
-    console.log(response.data)
-    setContacts(response.data)
+    console.log("deleted id",response.data)
+    setContacts(contacts.filter(c=>c.id!=id))
 
   }).catch(error=>{
     console.log("error:",error)
@@ -54,14 +53,15 @@ const handleDelete=(id)=>{
 
 const handleAdd=()=>{
   const newPerson={
-    "id":contacts.length+1,
     "name":name,
     "number":number
   }
   const promise=axios.post(baseUrl,newPerson)
   promise.then(response=>{
     console.log(response.data)
-    setContacts(response.data)
+    setContacts([...contacts,response.data])
+    setName('')
+    setNumber('')
   }).catch(error=>{
     console.log("error adding contact:",error)
   })
@@ -77,13 +77,13 @@ const handleAdd=()=>{
   {contacts.map(c=>(
     
      <div key={c.id}  className='contact'>
-      <h2>{c.id}</h2>
-    <p onClick={()=>handleViewContact(c.id)}>contact: {c.name}</p>
-    
-    {showDetails==c.id && <>
-    <p>number: {c.number}</p>
-    <button onClick={()=>handleDelete(c.id)}>delete</button>
-    </>}
+          <h2>{c.id}</h2>
+        <p onClick={()=>handleViewContact(c.id)}>contact: {c.name}</p>
+        
+        {showDetails==c.id && <>
+        <p>number: {c.number}</p>
+        <button onClick={()=>handleDelete(c.id)}>delete</button>
+        </>}
     </div>
 
   ))
