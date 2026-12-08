@@ -10,7 +10,7 @@ function App() {
   const [number,setNumber]=useState('');
   const [showDetails,setShowDetails]=useState(-1)
 
-
+const [count,setCount]=useState('')
 useEffect(()=>{
   const promise=axios.get(baseUrl)
 promise.then((response)=>{
@@ -20,10 +20,19 @@ promise.then((response)=>{
 
 })
 
+
+
 },[])//for initial render sstcontacts to display them
 
 console.log("-- contacts:",contacts)
 
+useEffect(()=>{
+  axios.get(baseUrl+'/info')
+.then(response=>{
+  setCount(response.data.count)
+
+})
+},[contacts])
 
 const handleViewContact=(id)=>{
   
@@ -61,7 +70,7 @@ const handleAdd=()=>{
 
   if(existingPerson){
       console.log("found duplicate!",existingPerson)
-      
+
       const promise=axios.put(baseUrl,newPerson)
       promise.then(response=>{
         const updatedContact=response.data
@@ -83,6 +92,8 @@ const handleAdd=()=>{
 
   }
 }
+
+
 
   return (
   <>
@@ -113,6 +124,8 @@ const handleAdd=()=>{
   <label>number:</label>
   <input type='number' value={number} onChange={(e)=>setNumber(e.target.value)}></input>
   <button onClick={handleAdd}>Add</button>
+
+  <h4>total count:{count}</h4>
 
 
 

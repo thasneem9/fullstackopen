@@ -36,8 +36,11 @@ app.get('/api/persons',(request,response,next)=>{ // console.log("sending...",pe
 })
 
 //to be refractored
-app.get('/api/persons/info',(request,response)=>{
-      response.send(`<h1>Phone Book has ${persons.length} Entries</h1>`)
+app.get('/api/persons/info',(request,response,next)=>{
+      const persons=Person.countDocuments({}).then(count=>{
+            response.json({'count':count})
+      }).catch(error=>next(error))
+
 
 })
 
