@@ -1,4 +1,4 @@
-import express from 'express'
+import express, { request, response } from 'express'
 import persons from './persons.js'
 import morgan from 'morgan'
 import cors from 'cors'
@@ -53,6 +53,7 @@ app.get('/api/persons/:idx',(request,response,next)=>{
 
 })
 
+
 app.delete('/api/persons/:id',(request,response,next)=>{
       const id=request.params.id
      Person.findByIdAndDelete(id)
@@ -61,6 +62,17 @@ app.delete('/api/persons/:id',(request,response,next)=>{
       response.send(deletedPerson)
      }
      ).catch(error=>next(error))
+})
+app.put('/api/persons',(request,response,next)=>{
+      //update mongodb database with give personon'snnumber
+      Person.findOneAndUpdate(
+            {'name':request.body.name},
+            {'number':request.body.number},
+            {new:true,runValidators:true}
+      ).then(result=>{
+            response.send(result)
+      }).catch(error=>next(error))
+
 })
 
 app.post('/api/persons',(request,response,next)=>{
