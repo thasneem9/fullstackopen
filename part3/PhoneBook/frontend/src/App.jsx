@@ -32,9 +32,7 @@ const handleViewContact=(id)=>{
   promise.then(response=>{
     console.log(response.data)
     setShowDetails(id)
-  }).catch(error=>{
-    console.log("error:",error)
-  })
+  }).catch(error=>console.log('eror :',error.message))
 
 
 }

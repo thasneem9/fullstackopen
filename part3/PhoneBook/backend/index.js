@@ -27,12 +27,12 @@ app.use(morgan(':method :url :status :response-time[digits] :type'))
 
 
 
-app.get('/api/persons',(request,response)=>{ // console.log("sending...",persons) response.send(persons)
+app.get('/api/persons',(request,response,next)=>{ // console.log("sending...",persons) response.send(persons)
 
       Person.find({}).then(res=>{
             console.log("fetched persons:",res)
             response.json(res)
-      }).catch(err=>console.log("error fetching persons:",err))
+      }).catch(error=>next(error))
 })
 
 //to be refractored
@@ -41,27 +41,29 @@ app.get('/api/persons/info',(request,response)=>{
 
 })
 
-app.get('/api/persons/:idx',(request,response)=>{
+app.get('/api/persons/:idx',(request,response,next)=>{
     
       const id=request.params.idx
-      console.log("id:",id)
+      console.log("id:",id)   
      const person=Person.findById(id).then(result=>{
       console.log("found id person:",result)
       response.json(result)
 
-     }).catch(err=>console.log("err fetching id",err))
+     }).catch(error=>next(error))
 
 })
 
-app.delete('/api/persons/:id',(request,response)=>{
+app.delete('/api/persons/:id',(request,response,next)=>{
       const id=request.params.id
-      console.log("id:",id)
-     Person.findByIdAndDelete(id).then(
-      deletedPerson=>console.log("deleted:",deletedPerson)
-     )
+     Person.findByIdAndDelete(id)
+     .then( deletedPerson=>{
+      console.log("deleted:",deletedPerson)
+      response.send(deletedPerson)
+     }
+     ).catch(error=>next(error))
 })
 
-app.post('/api/persons',(request,response)=>{
+app.post('/api/persons',(request,response,next)=>{
 
      const newPerson= new Person({
       "name":request.body.name,
@@ -71,16 +73,28 @@ app.post('/api/persons',(request,response)=>{
      newPerson.save().then(res=>{
       console.log("sending:",res)
       response.json(res)
-     }).catch(err=>console.log("error fetching persons:",err))
+     }).catch(error=>next(error))
 
 
 
 })
+//after all routes and midlwares:
+const errorHandler=(error,request,response,next)=>{
+      
+      if(error.name==='CastError'){
+            
+             response.status(400).send({error:'malformatted id'}) //dont forget return!
+      }
+      next(error) //if other errorhandelrs defined ...
+      
 
+}
+
+app.use(errorHandler)
 
 app.listen(PORT,()=>{
       console.log("app listening on port 3001")
 })
 
 
-console.log("hii")
+
