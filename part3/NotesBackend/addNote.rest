@@ -3,7 +3,7 @@ Content-Type: application/json
 
   {
      "title":"ttesting two",
-    "content":"im gonna do better this semester",
+    "content":"ab",
     "imp":true
   }
     

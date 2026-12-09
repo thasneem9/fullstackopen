@@ -12,7 +12,11 @@ mongoose.connect(MONGO_URI, {'family':4})
 
 const mySchema=mongoose.Schema({
      "title":String,
-    "content":String,
+    "content":{
+        type:String,
+        minLength:5,
+        required:true
+    },
     "imp":Boolean
 })
 mySchema.set('toJSON',{
