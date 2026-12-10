@@ -10,7 +10,10 @@ mongoose.connect(MONGO_URI,{'family':4}).then( res=>{
 ).catch(err=>console.log("err connecting to mongoDB:",err))
 
 const personSchema=mongoose.Schema({
-    "name":String,
+    "name":{
+        type:String,
+        minlength:3
+    },
     "number":Number,
 })
 personSchema.set('toJSON',{

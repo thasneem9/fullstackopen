@@ -9,6 +9,7 @@ function App() {
   const [name,setName]=useState('')
   const [number,setNumber]=useState('');
   const [showDetails,setShowDetails]=useState(-1)
+  const [error,setError]=useState(null)
 
 const [count,setCount]=useState('')
 useEffect(()=>{
@@ -87,7 +88,8 @@ const handleAdd=()=>{
         setName('')
         setNumber('')
       }).catch(error=>{
-        console.log("error adding contact:",error)
+        console.log("error adding contact:",error.response.data.error)
+        setError(error.response.data.error)
       })
 
   }
@@ -119,6 +121,7 @@ const handleAdd=()=>{
 
 
   <h3>Add New Contact:  </h3>
+  {error?<p> error:{error}</p>:''}
   <label>name:</label>
   <input type='text' value={name} onChange={(e)=>setName(e.target.value)}></input>
   <label>number:</label>
