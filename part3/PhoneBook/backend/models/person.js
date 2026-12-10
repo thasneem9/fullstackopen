@@ -10,11 +10,22 @@ mongoose.connect(MONGO_URI,{'family':4}).then( res=>{
 ).catch(err=>console.log("err connecting to mongoDB:",err))
 
 const personSchema=mongoose.Schema({
+    
     "name":{
         type:String,
         minlength:3
     },
-    "number":Number,
+
+    "number":{
+    type: String,
+    required: true,
+    validate: {
+        validator: function (v) {
+            return /^\d{3}-\d{3}-\d{4}$/.test(v)
+        },
+        message: (props) => `${props.value} is not a valid phone number!`,
+         }
+    }
 })
 personSchema.set('toJSON',{
     transform:(document,returnedObject)=>{

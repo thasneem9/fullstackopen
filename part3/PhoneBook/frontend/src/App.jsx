@@ -125,7 +125,7 @@ const handleAdd=()=>{
   <label>name:</label>
   <input type='text' value={name} onChange={(e)=>setName(e.target.value)}></input>
   <label>number:</label>
-  <input type='number' value={number} onChange={(e)=>setNumber(e.target.value)}></input>
+  <input type='text' value={number} onChange={(e)=>setNumber(e.target.value)}></input>
   <button onClick={handleAdd}>Add</button>
 
   <h4>total count:{count}</h4>
