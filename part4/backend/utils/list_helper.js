@@ -1,3 +1,4 @@
+import logger from "../utils/logger.js"
 
 
 const dummy=(blogs)=>{
@@ -11,4 +12,21 @@ const totalLikes=(blogs)=>{
     return result
 
 }
-export default {dummy,totalLikes}
+
+const favoriteBlogs=(blogs)=>{
+    //loop through ARRAY CHECK PROPERTY "likes" sleect max
+    let max=0;
+    let fav;
+    blogs.forEach(b=>{
+        if(b.likes>=max){
+            max=b.likes
+            fav=b
+        }
+    })
+    logger.info("fav one:",fav)
+
+    return fav
+    }
+
+export default {dummy,totalLikes,favoriteBlogs}
+

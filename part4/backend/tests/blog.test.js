@@ -8,21 +8,19 @@ test('tetsing blogs',()=>{
     const result=listHelper.dummy(blogs)
     assert.strictEqual(result,1)
 })
-
-test('totalLikes',()=>{
-    const blogs=[
+ const blogs=[
           {
     "title": "second blog ever",
     "author": "user404",
     "url": "idk",
-    "likes": 4,
+    "likes": 14,
     "id": "6b1cbdc93e1b4d78e29f8fd1"
   },
   {
     "title": "third blog ever",
     "author": "user404",
     "url": "idk",
-    "likes": 2,
+    "likes": 20,
     "id": "6b1cbdd7fb79e0cf74ca2349"
   },
   {
@@ -36,10 +34,25 @@ test('totalLikes',()=>{
     "title": "7 blog ever",
     "author": "user4004",
     "url": "idk",
-    "likes": 1,
+    "likes": 10,
     "id": "6b1cc57361095bdd5a25436b"
   }
     ]
+
+test('totalLikes',()=>{
+   
     const result=listHelper.totalLikes(blogs)
-    assert.strictEqual(result,9)
+    assert.strictEqual(result,46)
+})
+
+test('maximumLikes',()=>{
+    const result=listHelper.favoriteBlogs(blogs)
+    assert.deepStrictEqual(result, 
+        {
+        "title": "third blog ever",
+        "author": "user404",
+        "url": "idk",
+        "likes": 20,
+        "id": "6b1cbdd7fb79e0cf74ca2349"
+        }                )
 })
