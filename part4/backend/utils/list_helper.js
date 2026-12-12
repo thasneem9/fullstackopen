@@ -39,7 +39,7 @@ const mostBlogs=(blogs)=>{
         }
     })
     const blogsCount=Math.max(...authorMap.values() )
-    const authorMa
+  
 
     let author;
     for (let x of authorMap.keys() ){
@@ -53,5 +53,44 @@ const mostBlogs=(blogs)=>{
         }
 }
 
-export default {dummy,totalLikes,favoriteBlogs,mostBlogs}
+const mostLikes=(blogs)=>{
+    if (blogs.length===0) return null
+   //map author: likes
+   const authorMap=new Map()
+   let max=0;
+   let bestAuthor;
+
+
+   blogs.forEach(b=>{
+    if(authorMap.has(b.author)){
+        //add to author the likes on this blog
+        authorMap.set(b.author, b.likes+authorMap.get(b.author)) //new likes+oldlikes
+        if(authorMap.get(b.author)>=max){
+            max=authorMap.get(b.author)
+            bestAuthor=b.author
+        }
+        //check if curent value is maximum among the hashmap
+
+        
+    }else{
+        authorMap.set(b.author,b.likes)
+         if(authorMap.get(b.author)>=max){
+            max=authorMap.get(b.author)
+            bestAuthor=b.author
+        }
+    }
+   })
+   
+
+
+   logger.info('authormap:',authorMap)
+   return {
+    'author':bestAuthor,
+    'likes':max
+   }
+
+
+}
+
+export default {dummy,totalLikes,favoriteBlogs,mostBlogs,mostLikes}
 

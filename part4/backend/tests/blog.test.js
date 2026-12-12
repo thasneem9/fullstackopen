@@ -36,25 +36,39 @@ test('tetsing blogs',()=>{
     "url": "idk",
     "likes": 10,
     "id": "6b1cc57361095bdd5a25436b"
+  },
+   {
+    "title": "7 blog ever",
+    "author": "charlie",
+    "url": "idk",
+    "likes": 10,
+    "id": "6b1cc57361095bdd5a25436b"
+  },
+  {
+    "title": "the most popular one",
+    "author": "charlie",
+    "url": "idk",
+    "likes": 100,
+    "id": "6b1cc57361095bdd5a25436b"
   }
     ]
 
 test('totalLikes',()=>{
    
     const result=listHelper.totalLikes(blogs)
-    assert.strictEqual(result,46)
+    assert.strictEqual(result,156)
 })
 
 test('maximumLikes',()=>{
     const result=listHelper.favoriteBlogs(blogs)
     assert.deepStrictEqual(result, 
-        {
-        "title": "third blog ever",
-        "author": "jane",
-        "url": "idk",
-        "likes": 20,
-        "id": "6b1cbdd7fb79e0cf74ca2349"
-        }                )
+         {
+    "title": "the most popular one",
+    "author": "charlie",
+    "url": "idk",
+    "likes": 100,
+    "id": "6b1cc57361095bdd5a25436b"
+  }           )
 })
 
 test('most blogs',()=>{
@@ -62,5 +76,14 @@ test('most blogs',()=>{
   assert.deepStrictEqual(result,{
     'author':'jane',
     'blogs':3,
+  })
+})
+
+test('most liked author',()=>{
+  const result=listHelper.mostLikes(blogs)
+  assert.deepStrictEqual(result,{
+    'author':'charlie',
+    'likes':110
+
   })
 })
