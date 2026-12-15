@@ -11,12 +11,17 @@ blogsRouter.get('/', (request, response) => { //dont type "/api/blogs" again!!!!
 })
 
 blogsRouter.post('/', (request, response) => {
-    logger.info("title:",request.body.title)
+    
+ let likes;
+request.body.likes===undefined? likes=0:likes=request.body.likes
+logger.info("likes:-",likes)
+
+
   const blog = new Blog({
       "title": request.body.title,
   "author": request.body.author,
   "url": request.body.url,
-  "likes":request.body.likes
+  "likes":likes
   })
 
   blog.save().then((result) => {

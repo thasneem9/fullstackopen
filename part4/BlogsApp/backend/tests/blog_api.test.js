@@ -66,6 +66,21 @@ test('new blog post',async ()=>{
   assert.strictEqual(initialBlogs.length+1,updatedBlogs.body.length)
 
 })
+test.only('likes defaulting to 0',async()=>{
+   const newBlog=
+  {
+  "title": "testing blog ",
+  "author": "jane",
+  "url": "idk",
+  }
+   const response=await api.post('/api/blogs')
+  .send(newBlog)
+  .expect(201)
+  .expect('Content-Type',/application\/json/)
+
+  assert.strictEqual(response.body.likes,0)
+
+})
 
 after(async()=>{
     await mongoose.connection.close()
