@@ -5,14 +5,18 @@ import mongoose from 'mongoose'
 import supertest from 'supertest'
 import app from '../app.js'
 
+
+
 const api=supertest(app)
 const initialBlogs=[{
+
   "title": "first blog ever",
   "author": "jane",
   "url": "idk",
   "likes": 14
 },
 {
+
   "title": "second blog ",
   "author": "doe",
   "url": "abc",
@@ -24,7 +28,7 @@ beforeEach(async()=>{
     await Blog.deleteMany({})
     await Blog.insertMany(initialBlogs)  
 })
-test.only('return all blogs',async()=>{
+test('return all blogs',async()=>{
     const response=await api.get('/api/blogs')
     .expect(200)
     .expect('Content-Type',/application\/json/)
@@ -32,6 +36,37 @@ test.only('return all blogs',async()=>{
     assert.strictEqual(initialBlogs.length,response.body.length)
 
 })
+test('id field exists',async()=>{
+    const response=await api.get('/api/blogs')
+    .expect(200)
+    .expect('Content-Type',/application\/json/)
+
+    for(const blog of response.body){
+      assert.ok(blog.id)
+      assert.strictEqual(Object.hasOwn(blog,'_id'),false)
+    }
+
+})
+test('new blog post',async ()=>{
+  const newBlog=
+  {
+  "title": "testing blog ",
+  "author": "jane",
+  "url": "idk",
+  "likes": 5
+  }
+
+  await api.post('/api/blogs')
+  .send(newBlog)
+  .expect(201)
+  .expect('Content-Type',/application\/json/)
+
+  const updatedBlogs=await api.get('/api/blogs')
+                        .expect(200)
+  assert.strictEqual(initialBlogs.length+1,updatedBlogs.body.length)
+
+})
+
 after(async()=>{
     await mongoose.connection.close()
 })
