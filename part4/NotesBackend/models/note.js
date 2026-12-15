@@ -2,7 +2,7 @@
 import mongoose from 'mongoose'
 import {MONGO_URI} from '../utils/config.js'
 mongoose.connect(MONGO_URI, {'family':4})
-.then(result=>console.log("connected to MongoDB!")
+.then(result=>console.log("connected to MongoDB!",MONGO_URI)
 ).catch(err=>console.log("error connecting to mongoDB: ",err));
 
 const mySchema=mongoose.Schema({

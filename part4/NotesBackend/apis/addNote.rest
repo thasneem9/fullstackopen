@@ -2,8 +2,8 @@ POST http://localhost:3001/api/notes
 Content-Type:application/json
 
 {
-    "title":"my second testdata",
-    "content":"i like tea",
+    "title":"asyncawait refractor",
+    "content":"one two three",
     "imp":false
 
 }

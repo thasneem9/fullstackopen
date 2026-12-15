@@ -2,48 +2,43 @@ import express from 'express'
 import Note from '../models/note.js'
 import logger from '../utils/logger.js'
 const notesRouter=express.Router()
-const notes=[]
 
 
-notesRouter.get('/',(request,response)=>{ 
-    Note.find({}).then(res=>{
-        logger.info("getNotes:",res)
-        response.json(res)
-    })
+
+notesRouter.get('/',async(request,response)=>{ 
+    const notes=await Note.find({})
+        logger.info("getNotes:",notes)
+        response.json(notes)
+
 })
-notesRouter.get('/:idx',(request,response)=>{
+notesRouter.get('/:idx',async(request,response)=>{
    const id=request.params.idx
-   //const note=notes.find(n=>n.id==id)
-   Note.findById(id)
-   .then(result=>{
-    response.send(result)
-   })
+   const note=await Note.findById(id)
+   logger.info("note",note)
+    response.send(note)
+
 
 })
 
-notesRouter.post('/',(request,response,next)=>{
+notesRouter.post('/',async(request,response,next)=>{
     const newNote=request.body
     console.log("newNote:",newNote)
 
-    const note=new Note({
+    const note= new Note({
     "title":newNote.title,
     "content":newNote.content,
     "imp":newNote.imp
     })
-   note.save().then(result=>{
-    response.json(result)
-   }).catch(err=>next(err))
+ const savedNote=  await note.save()
+ response.status(201).json(savedNote)
 
-        
-    
 
 })
 
-notesRouter.delete('/:id',(request,response)=>{
+notesRouter.delete('/:id',async(request,response)=>{
     const id=request.params.id
-    const filteredNotes=notes.filter(n=>n.id!=id)
-
-    response.send(filteredNotes)
+    const deletedNote=await Note.findByIdAndDelete(id)
+    response.json(deletedNote)
 })
 
 export default notesRouter
