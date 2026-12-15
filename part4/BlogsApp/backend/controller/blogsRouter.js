@@ -14,6 +14,9 @@ blogsRouter.post('/', (request, response) => {
     
  let likes;
 request.body.likes===undefined? likes=0:likes=request.body.likes
+if(request.body.title===undefined||request.body.url===undefined){
+   return response.status(400).json({'error':'undefined title url'})
+}
 logger.info("likes:-",likes)
 
 

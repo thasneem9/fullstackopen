@@ -66,7 +66,7 @@ test('new blog post',async ()=>{
   assert.strictEqual(initialBlogs.length+1,updatedBlogs.body.length)
 
 })
-test.only('likes defaulting to 0',async()=>{
+test('likes defaulting to 0',async()=>{
    const newBlog=
   {
   "title": "testing blog ",
@@ -81,7 +81,18 @@ test.only('likes defaulting to 0',async()=>{
   assert.strictEqual(response.body.likes,0)
 
 })
+test('missing url,title',async()=>{
+  const newBlog=
+  {
+  
+  "author": "jane",
+  "likes": "1",
+  }
+ await api.post('/api/blogs')
+  .send(newBlog)
+  .expect(400)
 
+})
 after(async()=>{
     await mongoose.connection.close()
 })
