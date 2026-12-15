@@ -52,6 +52,47 @@ test('checking specific note',async()=>{
     assert.strictEqual(noteExists,true)
 
 })
+
+test('adding new note',async()=>{
+    const currLen=initialNotes.length
+    const newNote={
+    "title":"third data",
+    "content":"abcdefgh ijk lorem i psum",
+    "imp":true
+    }
+    //test post api itself----------
+    api.post('/api/notes')
+    await api.post('/api/notes') 
+    .send(newNote)
+    .expect(201)
+    .expect('Content-Type',/application\/json/)
+    //fetch updated notes----------------------------------------------------
+    const response=await api.get('/api/notes')
+
+    //test new content exists--------------------------------------------------
+    const contents=response.body.map(n=>n.content)
+    const exists=contents.includes(newNote.content)
+
+    assert.strictEqual(true,exists)
+    assert.strictEqual(contents.length,currLen+1)
+
+})
+
+test.only('note without content is not saved',async()=>{
+    const newNote={
+        "title":"sample title abc",
+        "content":null,
+        "imp":"false"
+    }
+    await api.post('/api/notes')
+    .send(newNote)
+    .expect(400)
+    //fetch notes
+    const response=await api.get('/api/notes')
+
+    assert.strictEqual(initialNotes.length,response.body.length)
+
+})
 after(async()=>{
     await mongoose.connection.close()
 })

@@ -21,7 +21,8 @@ notesRouter.get('/:idx',async(request,response)=>{
 })
 
 notesRouter.post('/',async(request,response,next)=>{
-    const newNote=request.body
+  try{
+      const newNote=request.body
     console.log("newNote:",newNote)
 
     const note= new Note({
@@ -31,6 +32,10 @@ notesRouter.post('/',async(request,response,next)=>{
     })
  const savedNote=  await note.save()
  response.status(201).json(savedNote)
+}catch(error){
+    next(error)
+
+  }
 
 
 })
