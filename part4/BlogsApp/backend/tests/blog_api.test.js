@@ -93,6 +93,24 @@ test('missing url,title',async()=>{
   .expect(400)
 
 })
+test('deleting blog',async()=>{
+   const response=await api.get('/api/blogs')
+    .expect(200)
+    .expect('Content-Type',/application\/json/)
+
+    const firstBlog=response.body[0]
+console.log(firstBlog.id)
+    await api.delete(`/api/blogs/${firstBlog.id}`)
+    .expect(200)
+
+     const updatedBlogs=await api.get('/api/blogs')
+    .expect(200)
+    .expect('Content-Type',/application\/json/)
+    
+    const exists=updatedBlogs.body.includes(firstBlog)
+    assert.strictEqual(exists,false)
+
+})
 after(async()=>{
     await mongoose.connection.close()
 })

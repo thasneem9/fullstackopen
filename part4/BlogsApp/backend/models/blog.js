@@ -24,7 +24,7 @@ blogSchema.set('toJSON',{
 
 
 mongoose.connect(MONGO_URI, { family: 4 }).then(()=>{
-    logger.info("MongoDB connected!",MONGO_URI)
+    logger.info("MongoDB connected---!",MONGO_URI)
 })
 
 export default mongoose.model('Blog', blogSchema)

@@ -2,7 +2,7 @@ POST http://localhost:3001/api/blogs
 Content-Type: application/json
 
 {
-  "title": "first blog ever",
+  "title": "test blog bver",
   "author": "jane",
   "url": "idk",
   "likes": 14

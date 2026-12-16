@@ -4,13 +4,13 @@ import logger from '../utils/logger.js'
 
 const blogsRouter=express.Router()
 
-blogsRouter.get('/', (request, response) => { //dont type "/api/blogs" again!!!!!!!
-  Blog.find({}).then((blogs) => {
-    response.json(blogs)
-  })
+blogsRouter.get('/', async( request,response) => { //dont type "/api/blogs" again!!!!!!!
+ const notes=await  Blog.find({})
+ response.json(notes)
 })
 
-blogsRouter.post('/', (request, response) => {
+
+blogsRouter.post('/', async(request, response) => {
     
  let likes;
 request.body.likes===undefined? likes=0:likes=request.body.likes
@@ -20,16 +20,28 @@ if(request.body.title===undefined||request.body.url===undefined){
 logger.info("likes:-",likes)
 
 
-  const blog = new Blog({
+  const blog = await new Blog({
       "title": request.body.title,
   "author": request.body.author,
   "url": request.body.url,
   "likes":likes
   })
 
-  blog.save().then((result) => {
-    response.status(201).json(result)
-  })
+  blog.save()
+    response.status(201).json(blog)
+ 
+})
+
+blogsRouter.delete('/:id',async(request,response)=>{
+  try{
+    console.log("recieved id: ",request.params.id)
+    const deleted= await Blog.findByIdAndDelete(request.params.id)
+    
+  logger.info("deleted",deleted)
+  response.send(deleted)
+  }catch(error){
+    response.status(400).json({'error':error})
+  }
 })
 
 export default blogsRouter
