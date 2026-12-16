@@ -1,6 +1,4 @@
 import mongoose from 'mongoose'
-import {MONGO_URI} from '../utils/config.js'
-import logger from '../utils/logger.js'
 
 
 const blogSchema = mongoose.Schema({
@@ -23,8 +21,5 @@ blogSchema.set('toJSON',{
 
 
 
-mongoose.connect(MONGO_URI, { family: 4 }).then(()=>{
-    logger.info("MongoDB connected---!",MONGO_URI)
-})
 
 export default mongoose.model('Blog', blogSchema)
