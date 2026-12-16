@@ -111,6 +111,33 @@ console.log(firstBlog.id)
     assert.strictEqual(exists,false)
 
 })
+test('updating blog',async()=>{
+   const response=await api.get('/api/blogs')
+    .expect(200)
+    .expect('Content-Type',/application\/json/)
+
+    const firstBlog=response.body[0]
+    const newBlog=
+    { "title": "changed x",
+    "author": "ali",
+    "url": "xyz",
+    "likes": 33}
+
+    const updatedBlog=await api.put(`/api/blogs/${firstBlog.id}`)
+    .send(newBlog)
+    .expect(200)
+    console.log("----",updatedBlog.body,newBlog)
+
+    assert.strictEqual(updatedBlog.body.id, firstBlog.id)
+  assert.strictEqual(updatedBlog.body.title, newBlog.title)
+  assert.strictEqual(updatedBlog.body.author, newBlog.author)
+  assert.strictEqual(updatedBlog.body.url, newBlog.url)
+  assert.strictEqual(updatedBlog.body.likes, newBlog.likes)
+ 
+
+  
+  //asert equal updateobject and updatedbject
+})
 after(async()=>{
     await mongoose.connection.close()
 })

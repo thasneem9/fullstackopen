@@ -1,0 +1,10 @@
+PUT http://localhost:3001/api/blogs/6b220c89f56b6b61318fdfc6
+Content-Type: application/json
+
+{
+    "title": "changed x",
+    "author": "jane",
+    "url": "xyz",
+    "likes": 33,
+    "id": "6b220c89f56b6b61318fdfc6"
+  }
