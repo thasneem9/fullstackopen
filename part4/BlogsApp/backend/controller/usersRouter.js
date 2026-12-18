@@ -3,7 +3,7 @@ import bcrypt from 'bcrypt'
 import User from '../models/user.js'
 const userRouter=express.Router()
 
-userRouter.post('/',async(request,response,error)=>{
+userRouter.post('/',async(request,response,next)=>{
     try{
         const {username,name,password}=request.body
 if(password.length<3){

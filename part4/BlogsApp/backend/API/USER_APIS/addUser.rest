@@ -2,7 +2,7 @@ POST http://localhost:3001/api/users
 Content-Type: application/json
 
 {
-  "username": "adam7",
-  "name": "adam",
-  "password": "1"
+  "username": "thasneem566",
+  "name": "thasneem",
+  "password": "password"
 }

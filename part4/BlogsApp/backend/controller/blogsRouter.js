@@ -6,7 +6,7 @@ import logger from '../utils/logger.js'
 const blogsRouter=express.Router()
 
 blogsRouter.get('/', async( request,response) => { //dont type "/api/blogs" again!!!!!!!
- const notes=await  Blog.find({}).populate('user')
+ const notes=await  Blog.find({}).populate('user',{username:1,name:1,id:1})
  response.json(notes)
 })
 
