@@ -1,1 +1,1 @@
-DELETE http://localhost:3001/api/blogs/6b1cbb3a3340c4c0c2483506
+DELETE http://localhost:3001/api/blogs/6b1cbdc93e1b4d78e29f8fd1

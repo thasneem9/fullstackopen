@@ -2,8 +2,9 @@ POST http://localhost:3001/api/blogs
 Content-Type: application/json
 
 {
-  "title": "test blog bver",
-  "author": "jane",
+  "title": "blog2",
+  "author": "adam7",
   "url": "idk",
-  "likes": 14
+  "likes": 1,
+  "userId":"6b222f5f5939301175d64485" 
 }

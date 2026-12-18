@@ -27,7 +27,7 @@ if(password.length<3){
 })
 
 userRouter.get('/',async(Request,response)=>{
-    const users=await User.find({})
+    const users=await User.find({}).populate('blogs')
     response.send(users)
 
 })
