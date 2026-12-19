@@ -6,12 +6,28 @@ import loginRouter from './controller/loginRouter.js'
 const app = express()
 app.use(express.json())
 
+const tokenExtractor=(request,_,next)=>{
+  try{
+      const authorization=request.get('authorization')
+    if(authorization && authorization.startsWith('Bearer ')){
+        request.token= authorization.replace('Bearer ','')
+     }else{
+        request.token===null
+     }
+     return next()
+  }catch(error){
+    next(error)
+  }
 
+ 
+}
+
+app.use(tokenExtractor)
 app.use('/api/blogs',blogsRouter) 
 app.use('/api/users',userRouter) 
 app.use('/api/login',loginRouter)
 
-const errorHandler=(error,request,response,next)=>{
+const errorHandler=(error,_,response,next)=>{
     if (error.name === 'CastError') {
         return response.status(400).send({ error: 'malformatted id' })
     }else if(error.name==='ValidationError'){

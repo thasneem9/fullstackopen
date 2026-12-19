@@ -12,17 +12,11 @@ blogsRouter.get('/', async( request,response) => { //dont type "/api/blogs" agai
  response.json(notes)
 })
 
- const getToken=(request)=>{
-      const authorization=request.get('authorization')
-      if(authorization && authorization.startsWith('Bearer ')){
-        return authorization.replace('Bearer ','')
-      } //if it didnt return a token
-      return null
-   }
+ 
 blogsRouter.post('/', async(request, response,next) => {
   try{
   
-  const tokenPayload=jwt.verify(getToken(request),SECRET)
+  const tokenPayload=jwt.verify(request.token,SECRET)
   const userId=tokenPayload.id
 
   const user=await User.findById(userId)
