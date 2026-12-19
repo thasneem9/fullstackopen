@@ -1,10 +1,11 @@
 POST http://localhost:3001/api/blogs
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRoYXNuZWVtNTY2IiwiaWQiOiI2YjI0ZjIzN2ZlYWJhNTY3ZTJlYjlmNDAiLCJpYXQiOjE3OTc2ODI4NjJ9.i3jRkv5K_sLMW08IYMEKUl5okHP0wyZerHJ3VRAe8sI
 
 {
-  "title": "blog2",
+  "title": "tokenblog1",
   "author": "adam7",
   "url": "idk",
-  "likes": 1,
+  "likes": 108,
   "userId":"6b222f5f5939301175d64485" 
 }

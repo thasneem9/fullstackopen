@@ -2,6 +2,8 @@ import express from 'express'
 import Blog from '../models/blog.js'
 import User from '../models/user.js'
 import logger from '../utils/logger.js'
+import { SECRET } from '../utils/config.js'
+import jwt from 'jsonwebtoken'
 
 const blogsRouter=express.Router()
 
@@ -10,22 +12,30 @@ blogsRouter.get('/', async( request,response) => { //dont type "/api/blogs" agai
  response.json(notes)
 })
 
-
-blogsRouter.post('/', async(request, response) => {
+ const getToken=(request)=>{
+      const authorization=request.get('authorization')
+      if(authorization && authorization.startsWith('Bearer ')){
+        return authorization.replace('Bearer ','')
+      } //if it didnt return a token
+      return null
+   }
+blogsRouter.post('/', async(request, response,next) => {
   try{
-      const {title,author,url,userId}=request.body
+  
+  const tokenPayload=jwt.verify(getToken(request),SECRET)
+  const userId=tokenPayload.id
+
+  const user=await User.findById(userId)
+logger.info("user:-",user)
+if(!user) return response.status(400).json({"invaliduserID error": userId})
+  
+
+    const {title,author,url}=request.body
  let likes;
 request.body.likes===undefined? likes=0:likes=request.body.likes
 if(request.body.title===undefined||request.body.url===undefined){
    return response.status(400).json({'error':'undefined title url'})
 }
-logger.info("userId:-",userId)
-
-const user=await User.findById(userId)
-
-logger.info("user:-",user)
-if(!user) return response.status(400).json({"invaliduserID error": userId})
-  
 
   const blog = await new Blog({
       "title": title,
@@ -49,13 +59,13 @@ if(!user) return response.status(400).json({"invaliduserID error": userId})
      response.status(201).json(savedBlog)
 
   }catch(error){
-    logger.error("error posting:",error)
+    next(error)
 
   }
  
 })
 
-blogsRouter.delete('/:id',async(request,response)=>{
+blogsRouter.delete('/:id',async(request,response,next)=>{
   try{
     console.log("recieved id: ",request.params.id)
     const deleted= await Blog.findByIdAndDelete(request.params.id)
@@ -63,7 +73,7 @@ blogsRouter.delete('/:id',async(request,response)=>{
   logger.info("deleted",deleted)
   response.send(deleted)
   }catch(error){
-    response.status(400).json({'error':error})
+        next(error)
   }
 })
 blogsRouter.put('/:id',async(request,response)=>{
