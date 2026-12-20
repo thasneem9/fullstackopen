@@ -1,7 +1,9 @@
-import express from 'express'
+import express, { response } from 'express'
 import blogsRouter from './controller/blogsRouter.js'
 import userRouter from './controller/usersRouter.js'
 import loginRouter from './controller/loginRouter.js'
+import User from './models/user.js'
+import { SECRET } from './utils/config.js'
 
 const app = express()
 app.use(express.json())
@@ -23,7 +25,7 @@ const tokenExtractor=(request,_,next)=>{
 }
 
 app.use(tokenExtractor)
-app.use('/api/blogs',blogsRouter) 
+app.use('/api/blogs', blogsRouter) 
 app.use('/api/users',userRouter) 
 app.use('/api/login',loginRouter)
 

@@ -3,7 +3,7 @@ Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRoYXNuZWVtNTY2IiwiaWQiOiI2YjI0ZjIzN2ZlYWJhNTY3ZTJlYjlmNDAiLCJpYXQiOjE3OTc2ODUyNTN9.-aEb81CRzX1XH738ZnMvk2XM8ObFRr4-myvCENz-RaU
 
 {
-  "title": "tokenblog3",
+  "title": "postingTest",
   "author": "thasneem566",
   "url": "idk",
   "likes": 111,

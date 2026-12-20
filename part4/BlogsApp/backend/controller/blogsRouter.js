@@ -8,22 +8,29 @@ import user from '../models/user.js'
 
 const blogsRouter=express.Router()
 
+const userExtractor=async(request,_,next)=>{ //just find user from req and save to request.user for later use
+
+    const decodedToken=jwt.verify(request.token,SECRET)
+    const user=await User.findById(decodedToken.id)// verifies the token holder stil exists in db
+    if(!user) return response.status(401).json({"error":"user not found"})
+    request.user=user
+    return next()
+}
+
 blogsRouter.get('/', async( request,response) => { //dont type "/api/blogs" again!!!!!!!
  const notes=await  Blog.find({}).populate('user',{username:1,name:1,id:1})
  response.json(notes)
 })
 
  
-blogsRouter.post('/', async(request, response,next) => {
+blogsRouter.post('/', userExtractor,async(request, response,next) => {
   try{
   
-  const tokenPayload=jwt.verify(request.token,SECRET)
-  const userId=tokenPayload.id
+  //no need: const tokenPayload=jwt.verify(request.token,SECRET)
+  const userId=request.user.id
 
-  const user=await User.findById(userId)
-logger.info("user:-",user)
-if(!user) return response.status(400).json({"invaliduserID error": userId})
-  
+  //const user=await User.findById(userId)//no need to find user every request
+  const user=request.user
 
     const {title,author,url}=request.body
  let likes;
@@ -60,12 +67,12 @@ if(request.body.title===undefined||request.body.url===undefined){
  
 })
 
-blogsRouter.delete('/:id',async(request,response,next)=>{
+blogsRouter.delete('/:id',userExtractor,async(request,response,next)=>{
   try{
     //is the loggedinuserID===blogs'user id?
-    const tokenPayload=jwt.verify(request.token,SECRET)
-    const userId=tokenPayload.id
-
+    //const tokenPayload=jwt.verify(request.token,SECRET)
+    //const userId=tokenPayload.id
+    const userId=request.user.id
     const blog=await Blog.findById(request.params.id)
     //wrong:findOne({`user._id.toString()`:userId})
     //bcs: id is an object need to convert id to string
