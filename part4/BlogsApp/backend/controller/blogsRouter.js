@@ -4,6 +4,7 @@ import User from '../models/user.js'
 import logger from '../utils/logger.js'
 import { SECRET } from '../utils/config.js'
 import jwt from 'jsonwebtoken'
+import user from '../models/user.js'
 
 const blogsRouter=express.Router()
 
@@ -61,11 +62,26 @@ if(request.body.title===undefined||request.body.url===undefined){
 
 blogsRouter.delete('/:id',async(request,response,next)=>{
   try{
+    //is the loggedinuserID===blogs'user id?
+    const tokenPayload=jwt.verify(request.token,SECRET)
+    const userId=tokenPayload.id
+
+    const blog=await Blog.findById(request.params.id)
+    //wrong:findOne({`user._id.toString()`:userId})
+    //bcs: id is an object need to convert id to string
+    //hence fetch bloguserid conevrt tos tirng then compare
+    const authorId= blog.user._id.toString()
+    //const ids=[authorId,userId]
+    //    logger.info("ids",ids)
+    const match= userId===authorId
+    if(!match) return response.status(403).send("unauthorized to delete")
+
+    //else delete:
     console.log("recieved id: ",request.params.id)
     const deleted= await Blog.findByIdAndDelete(request.params.id)
-    
-  logger.info("deleted",deleted)
-  response.send(deleted)
+  
+    logger.info("deleted",deleted)
+    response.send(deleted)
   }catch(error){
         next(error)
   }

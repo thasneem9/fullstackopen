@@ -22,7 +22,7 @@ loginRouter.post('/',async(request,response)=>{
     }
     const token=jwt.sign(userDetails,SECRET)
 
-    response.status(201).json({'token':token,'username':username,'name':user.name})
+    response.status(201).json({'token':token,'username':username,'name':user.name,'id':user._id})
 })
 
 
