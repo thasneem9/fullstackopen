@@ -3,8 +3,15 @@ import blogsRouter from './controller/blogsRouter.js'
 import userRouter from './controller/usersRouter.js'
 import loginRouter from './controller/loginRouter.js'
 import User from './models/user.js'
-import { SECRET } from './utils/config.js'
+import {MONGO_URI} from './utils/config.js'
+import mongoose from 'mongoose'
+import logger from './utils/logger.js'
 
+mongoose.connect(MONGO_URI, { family: 4 }).then(()=>{
+    logger.info("MongoDB connected---!",MONGO_URI)
+}).catch(error=>{
+  logger.error("mongo conn err",error)
+})
 const app = express()
 app.use(express.json())
 
@@ -14,7 +21,7 @@ const tokenExtractor=(request,_,next)=>{
     if(authorization && authorization.startsWith('Bearer ')){
         request.token= authorization.replace('Bearer ','')
      }else{
-        request.token===null
+        request.token=null
      }
      return next()
   }catch(error){

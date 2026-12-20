@@ -14,7 +14,7 @@ loginRouter.post('/',async(request,response)=>{
         
     //check pwd-compare hashed pas
     const correctPassword=await bcrypt.compare(password,user.passwordHash)
-    if(!correctPassword) return response.json({"err:":"invalid password"})
+    if(!correctPassword) return response.status(401).json({"err:":"invalid password"})
     
     const userDetails={
         username:username,

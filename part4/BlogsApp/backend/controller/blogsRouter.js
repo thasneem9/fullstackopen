@@ -93,8 +93,12 @@ blogsRouter.delete('/:id',userExtractor,async(request,response,next)=>{
         next(error)
   }
 })
-blogsRouter.put('/:id',async(request,response)=>{
+blogsRouter.put('/:id',userExtractor,async(request,response)=>{
   const { title, author, url, likes } = request.body
+const blogtoUpdate=Blog.findById(request.params.id)
+const authorId=blogtoUpdate._id
+const match= user.id===authorId
+    if(!match) return response.status(403).send("unauthorized to update")
 
   const updatedBlog= await Blog.findByIdAndUpdate(
     request.params.id,

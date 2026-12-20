@@ -1,10 +1,10 @@
-PUT http://localhost:3001/api/blogs/6b220c89f56b6b61318fdfc6
+PUT http://localhost:3001/api/blogs/6b267781a76beef0232bc2a0
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRoYXNuZWVtNTY2IiwiaWQiOiI2YjI0ZjIzN2ZlYWJhNTY3ZTJlYjlmNDAiLCJpYXQiOjE3OTc3ODQ3OTZ9.34kxyFc3rtFW6mX_uBdE1cMkE76a2PBi-Tt6SBsMO1s
 
 {
     "title": "changed x",
-    "author": "jane",
+    "author": "thasneem566",
     "url": "xyz",
-    "likes": 33,
-    "id": "6b220c89f56b6b61318fdfc6"
+    "likes": 33
   }
