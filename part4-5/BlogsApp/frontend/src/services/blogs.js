@@ -1,9 +1,16 @@
 import axios from 'axios'
 const baseUrl = '/api/blogs'
 
-const getAll = () => {
-  const request = axios.get(baseUrl)
-  return request.then(response => response.data)
+const getAll = async() => {
+try{
+    const response =await axios.get(baseUrl)
+  console.log("blogs:",response.data)
+  return response.data
+
+}catch{error=>{
+  console.log(error.message)
+}}
+  
 }
 
 export default { getAll }

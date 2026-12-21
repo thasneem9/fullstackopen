@@ -2,7 +2,7 @@ import express, { response } from 'express'
 import blogsRouter from './controller/blogsRouter.js'
 import userRouter from './controller/usersRouter.js'
 import loginRouter from './controller/loginRouter.js'
-import User from './models/user.js'
+import cors from 'cors'
 import {MONGO_URI} from './utils/config.js'
 import mongoose from 'mongoose'
 import logger from './utils/logger.js'
@@ -14,6 +14,7 @@ mongoose.connect(MONGO_URI, { family: 4 }).then(()=>{
 })
 const app = express()
 app.use(express.json())
+app.use(cors())
 
 const tokenExtractor=(request,_,next)=>{
   try{
