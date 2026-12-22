@@ -17,8 +17,19 @@ const LoginForm=({setUser})=>{
         }
         const response=await axios.post('/api/login',credentials)
         console.log("logedin:",response.data)
-        setUser(response.data.token)
+        //? setUser(response.data)
+
+
+        //also store in local storage:
+        window.localStorage.setItem('LoggedUserDetails',JSON.stringify(response.data))
+
     
+         const userFromLocalStorage=JSON.parse(window.localStorage.getItem('LoggedUserDetails'))
+         console.log(userFromLocalStorage)
+
+             //1.to imedieatly change page 
+    setUser(userFromLocalStorage)
+   
        
     }catch(error){
         console.log("err",error)
